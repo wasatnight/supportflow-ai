@@ -55,7 +55,7 @@ async def lifespan(
 app = FastAPI(
     title="SupportFlow AI API",
     description="API para la gestión inteligente de solicitudes.",
-    version="0.1.0",
+    version="0.1.1",
     lifespan=lifespan,
 )
 

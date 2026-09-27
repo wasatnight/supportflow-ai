@@ -1,5 +1,5 @@
 #define MyAppName "SupportFlow AI"
-#define MyAppVersion "0.1.0"
+#define MyAppVersion "0.1.1"
 #define MyAppPublisher "b0realnite"
 #define MyAppURL "https://github.com/wasatnight/supportflow-ai"
 #define MyAppExeName "SupportFlowAI.exe"
@@ -36,11 +36,11 @@ CloseApplications=yes
 RestartApplications=no
 SetupLogging=yes
 
-VersionInfoVersion=0.1.0.0
+VersionInfoVersion=0.1.1.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription=Instalador de {#MyAppName}
 VersionInfoProductName={#MyAppName}
-VersionInfoProductVersion=0.1.0.0
+VersionInfoProductVersion=0.1.1.0
 
 [Languages]
 Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"

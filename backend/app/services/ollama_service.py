@@ -18,6 +18,28 @@ FORBIDDEN_CLAIMS = (
     "por favor espere",
     "sin realizar ninguna acción",
     "una vez finalizada",
+    "identidad registrada",
+    "documento de identificación",
+    "identificación oficial",
+    "documento oficial",
+    "verificar la identidad",
+    "validar la identidad",
+    "contraseña",
+    "datos bancarios",
+    "número de tarjeta",
+    "código de seguridad",
+    "se realizará una revisión",
+    "se realizara una revision",
+    "revisión interna",
+    "revision interna",
+    "mantendré informado",
+    "mantendre informado",
+    "mantendremos informado",
+    "le mantendré informado",
+    "sobre el progreso",
+    "progreso de este trámite",
+    "progreso de este tramite",
+    "una vez recibida",
 )
 
 SAFE_FALLBACK = (
@@ -42,11 +64,67 @@ class OllamaService:
         self._base_url = base_url.rstrip("/")
         self._model = model
 
+    def ensure_available(self) -> None:
+        try:
+            response = httpx.get(
+                f"{self._base_url}/api/tags",
+                timeout=5.0,
+            )
+            response.raise_for_status()
+
+            payload = response.json()
+
+            if not isinstance(payload, dict):
+                raise ValueError("Respuesta inválida de Ollama.")
+
+            models = payload.get("models", [])
+
+            if not isinstance(models, list):
+                raise ValueError("Lista de modelos inválida.")
+
+        except httpx.ConnectError as error:
+            raise OllamaServiceError(
+                "Ollama no está disponible. "
+                "Comprueba que esté instalado y abierto "
+                "antes de usar la IA."
+            ) from error
+
+        except httpx.TimeoutException as error:
+            raise OllamaServiceError(
+                "Ollama tardó demasiado en responder. "
+                "Comprueba que esté abierto e inténtalo nuevamente."
+            ) from error
+
+        except (
+            httpx.HTTPError,
+            ValueError,
+            TypeError,
+            AttributeError,
+        ) as error:
+            raise OllamaServiceError(
+                "No se pudo comprobar el estado de Ollama."
+            ) from error
+
+        available_models = {
+            str(model.get("name") or model.get("model") or "").strip()
+            for model in models
+            if isinstance(model, dict)
+        }
+
+        if self._model not in available_models:
+            raise OllamaServiceError(
+                f"El modelo {self._model} no está instalado. "
+                "Abre PowerShell y ejecuta: "
+                f"ollama pull {self._model}"
+            )
+
     def generate_reply(
         self,
         subject: str,
         conversation: list[str],
     ) -> str:
+        self.ensure_available()
+
         transcript = "\n".join(conversation)
 
         if not transcript:
@@ -74,6 +152,14 @@ class OllamaService:
                                 "en el asunto y la conversación. "
                                 "No inventes políticas, requisitos, verificaciones "
                                 "de identidad, plazos, canales de contacto ni acciones. "
+                                "No solicites documentos de identidad, identificaciones "
+                                "oficiales, contraseñas, datos bancarios ni ninguna otra "
+                                "información sensible. Si necesitas identificar una factura, "
+                                "pide únicamente su número o referencia. "
+                                "No inventes revisiones internas, avances, seguimientos ni "
+                                "promesas de informar posteriormente. Si falta información, "
+                                "formula únicamente una pregunta concreta y no describas "
+                                "acciones futuras. "
                                 "Nunca prometas que una solicitud será realizada. "
                                 "No uses expresiones como 'procederé', 'actualizaré', "
                                 "'inmediatamente' o 'la modificación será realizada'. "
