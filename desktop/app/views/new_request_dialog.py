@@ -18,31 +18,7 @@ class NewRequestDialog(QDialog):
 
         self.setWindowTitle("Nueva solicitud")
         self.setMinimumWidth(460)
-        self.setStyleSheet("""
-            QComboBox QAbstractItemView {
-            background-color: #ffffff;
-            color: #172033;
-            selection-background-color: #dbe5ff;
-            selection-color: #172033;
-            border: 1px solid #d0d5dd;
-            outline: none;
-            }
-            QComboBox QAbstractItemView::item {
-                min-height: 28px;
-                padding: 4px 10px;
-                color: #172033;
-            }
-
-            QComboBox QAbstractItemView::item:hover {
-                background-color: #eef2ff;
-                color: #172033;
-            }
-
-            QComboBox QAbstractItemView::item:selected {
-                background-color: #526df5;
-                color: #ffffff;
-            }
-        """)
+        self.setStyleSheet("")
 
         self.request_id_input = QLineEdit()
         self.request_id_input.setPlaceholderText("Ejemplo: SOL-006")
@@ -83,6 +59,7 @@ class NewRequestDialog(QDialog):
 
         if save_button is not None:
             save_button.setText("Guardar")
+            save_button.setObjectName("primaryButton")
 
         if cancel_button is not None:
             cancel_button.setText("Cancelar")

@@ -56,7 +56,7 @@ class RequestsPage(QWidget):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(50, 45, 50, 45)
+        layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(20)
 
         title = QLabel("Solicitudes")
@@ -355,9 +355,9 @@ class RequestsPage(QWidget):
         priority: str,
     ) -> None:
         colors = {
-            "Alta": ("#fee2e2", "#991b1b"),
-            "Media": ("#fef3c7", "#92400e"),
-            "Baja": ("#dcfce7", "#166534"),
+            "Alta": ("#3d2130", "#ffc4ce"),
+            "Media": ("#332719", "#ffcf86"),
+            "Baja": ("#18282a", "#87e6b9"),
         }
 
         background, foreground = colors[priority]
@@ -595,109 +595,4 @@ class RequestsPage(QWidget):
         self.new_request_button.setEnabled(True)
 
     def _apply_styles(self) -> None:
-        self.setStyleSheet("""
-            QLineEdit,
-            QComboBox {
-                background-color: #ffffff;
-                border: 1px solid #d0d5dd;
-                border-radius: 7px;
-                padding: 9px 12px;
-                color: #172033;
-                font-size: 13px;
-            }
-
-            QLineEdit:focus,
-            QComboBox:focus {
-                border: 1px solid #526df5;
-            }
-
-            QComboBox QAbstractItemView {
-                background-color: #ffffff;
-                color: #172033;
-                selection-background-color: #dbe5ff;
-                selection-color: #172033;
-                border: 1px solid #d0d5dd;
-                outline: none;
-            }
-
-            QComboBox QAbstractItemView::item {
-                min-height: 28px;
-                padding: 4px 10px;
-                color: #172033;
-            }
-
-            QComboBox QAbstractItemView::item:hover {
-                background-color: #eef2ff;
-                color: #172033;
-            }
-
-            QComboBox QAbstractItemView::item:selected {
-                background-color: #526df5;
-                color: #ffffff;
-            }
-
-            QTableWidget {
-                background-color: #ffffff;
-                alternate-background-color: #f8fafc;
-                border: 1px solid #e4e7ec;
-                border-radius: 8px;
-                gridline-color: #eaecf0;
-                color: #344054;
-                font-size: 13px;
-                outline: none;
-                selection-background-color: #dbe5ff;
-                selection-color: #172033;
-            }
-
-            QTableWidget::item {
-                padding: 8px;
-                border: none;
-            }
-
-            QTableWidget::item:hover {
-                background-color: #eef2ff;
-                color: #172033;
-            }
-
-            QTableWidget::item:selected,
-            QTableWidget::item:selected:hover {
-                background-color: #dbe5ff;
-                color: #172033;
-            }
-
-            QTableWidget::item:focus {
-                border: none;
-                outline: none;
-            }
-
-            QHeaderView::section {
-                background-color: #f8fafc;
-                color: #475467;
-                border: none;
-                border-bottom: 1px solid #e4e7ec;
-                padding: 10px;
-                font-weight: 600;
-            }
-                        QPushButton#primaryButton {
-                background-color: #526df5;
-                color: #ffffff;
-                border: none;
-                border-radius: 7px;
-                padding: 10px 16px;
-                font-size: 13px;
-                font-weight: 600;
-            }
-
-            QPushButton#primaryButton:hover {
-                background-color: #4058d6;
-            }
-
-            QPushButton#primaryButton:pressed {
-                background-color: #3448b8;
-            }
-
-            QPushButton#primaryButton:disabled {
-                background-color: #aab4e8;
-                color: #ffffff;
-            }
-            """)
+        self.setStyleSheet("")

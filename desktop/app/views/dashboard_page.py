@@ -38,7 +38,7 @@ class DashboardPage(QWidget):
 
     def _build_ui(self) -> None:
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(50, 45, 50, 45)
+        main_layout.setContentsMargins(24, 24, 24, 24)
         main_layout.setSpacing(20)
 
         title = QLabel("Panel principal")
@@ -119,6 +119,8 @@ class DashboardPage(QWidget):
             QAbstractItemView.EditTrigger.NoEditTriggers
         )
         self.requests_table.setAlternatingRowColors(True)
+        self.requests_table.setShowGrid(False)
+        self.requests_table.verticalHeader().setDefaultSectionSize(40)
         self.requests_table.verticalHeader().setVisible(False)
         self.requests_table.setMinimumHeight(225)
 
@@ -242,14 +244,14 @@ class DashboardPage(QWidget):
         self.requests_table.setRowCount(len(data.recent_requests))
 
         status_colors = {
-            "Nueva": QColor("#2563eb"),
-            "En proceso": QColor("#b45309"),
-            "Resuelta": QColor("#047857"),
+            "Nueva": QColor("#cbabf8"),
+            "En proceso": QColor("#ffcf86"),
+            "Resuelta": QColor("#87e6b9"),
         }
         priority_colors = {
-            "Alta": QColor("#dc2626"),
-            "Media": QColor("#b45309"),
-            "Baja": QColor("#047857"),
+            "Alta": QColor("#ffc4ce"),
+            "Media": QColor("#ffcf86"),
+            "Baja": QColor("#87e6b9"),
         }
 
         for row, request in enumerate(data.recent_requests):
@@ -264,15 +266,15 @@ class DashboardPage(QWidget):
 
             for column, value in enumerate(values):
                 item = QTableWidgetItem(value)
-                item.setForeground(QColor("#344054"))
+                item.setForeground(QColor("#e0d4e8"))
 
                 if column == 4:
                     item.setForeground(
-                        status_colors.get(value, QColor("#344054"))
+                        status_colors.get(value, QColor("#e0d4e8"))
                     )
                 elif column == 5:
                     item.setForeground(
-                        priority_colors.get(value, QColor("#344054"))
+                        priority_colors.get(value, QColor("#e0d4e8"))
                     )
 
                 if column in (4, 5):
@@ -297,83 +299,4 @@ class DashboardPage(QWidget):
         self.refresh_button.setText("Actualizar")
 
     def _apply_styles(self) -> None:
-        self.setStyleSheet("""
-            #metricCard,
-            #dashboardPanel {
-                background-color: #ffffff;
-                border: 1px solid #e4e7ec;
-                border-radius: 10px;
-            }
-
-            #metricTitle {
-                color: #667085;
-                font-size: 13px;
-            }
-
-            #metricValue {
-                color: #172033;
-                font-size: 26px;
-                font-weight: 700;
-            }
-
-            #sectionTitle {
-                color: #344054;
-                font-size: 15px;
-                font-weight: 700;
-            }
-
-            #actionText {
-                color: #667085;
-                font-size: 13px;
-            }
-
-            #primaryButton {
-                background-color: #526df5;
-                color: #ffffff;
-                border: none;
-                border-radius: 7px;
-                padding: 9px 15px;
-            }
-
-            #primaryButton:hover {
-                background-color: #4058d8;
-            }
-
-            #secondaryButton {
-                background-color: #ffffff;
-                color: #526df5;
-                border: 1px solid #c7d0ff;
-                border-radius: 7px;
-                padding: 8px 13px;
-            }
-
-            #secondaryButton:hover {
-                background-color: #f2f4ff;
-            }
-
-            QTableWidget {
-                background-color: #ffffff;
-                alternate-background-color: #f8f9fc;
-                color: #344054;
-                selection-background-color: #e8ecff;
-                selection-color: #172033;
-                border: 1px solid #e4e7ec;
-                border-radius: 7px;
-                gridline-color: #eaecf0;
-                outline: none;
-            }
-
-            QTableWidget::item:selected {
-                background-color: #e8ecff;
-                color: #172033;
-            }
-
-            QHeaderView::section {
-                background-color: #f8f9fc;
-                color: #475467;
-                border: none;
-                border-bottom: 1px solid #e4e7ec;
-                padding: 8px;
-                font-weight: 600;
-            }
-        """)
+        self.setStyleSheet("")

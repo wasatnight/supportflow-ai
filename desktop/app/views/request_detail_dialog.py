@@ -214,14 +214,14 @@ class RequestDetailDialog(QDialog):
         item.setSizeHint(QSize(0, item_height))
 
         colors = {
-            "Cliente": ("#eef2ff", "#344054"),
-            "Empleado": ("#dcfae6", "#067647"),
-            "IA": ("#f4ebff", "#6941c6"),
+            "Cliente": ("#382a43", "#e0d4e8"),
+            "Empleado": ("#18282a", "#87e6b9"),
+            "IA": ("#382a43", "#cbabf8"),
         }
 
         background, foreground = colors.get(
             sender,
-            ("#f2f4f7", "#344054"),
+            ("#211c27", "#e0d4e8"),
         )
 
         item.setBackground(QColor(background))
@@ -499,106 +499,4 @@ class RequestDetailDialog(QDialog):
         return assignee
 
     def _apply_styles(self) -> None:
-        self.setStyleSheet("""
-            QDialog {
-                background-color: #f4f6fa;
-            }
-
-            QLabel {
-                color: #344054;
-            }
-
-            #requestLabel {
-                color: #667085;
-                font-size: 12px;
-                font-weight: 600;
-            }
-
-            #dialogTitle {
-                color: #172033;
-                font-size: 23px;
-                font-weight: 700;
-            }
-
-            #sectionTitle {
-                color: #344054;
-                font-size: 14px;
-                font-weight: 700;
-            }
-
-            QListWidget,
-            QTextEdit {
-                background-color: #ffffff;
-                color: #344054;
-                border: 1px solid #d0d5dd;
-                border-radius: 8px;
-                padding: 8px;
-            }
-
-            QListWidget::item {
-                border: none;
-                border-radius: 7px;
-                margin: 4px;
-                padding: 10px;
-            }
-
-            QPushButton {
-                background-color: #ffffff;
-                color: #344054;
-                border: 1px solid #d0d5dd;
-                border-radius: 7px;
-                padding: 9px 15px;
-            }
-
-            QPushButton:hover {
-                background-color: #f2f4f7;
-            }
-
-            #primaryButton {
-                background-color: #526df5;
-                color: #ffffff;
-                border: none;
-            }
-
-            #primaryButton:hover {
-                background-color: #4058d8;
-            }
-            QComboBox {
-                background-color: #ffffff;
-                color: #172033;
-                border: 1px solid #d0d5dd;
-                border-radius: 7px;
-                padding: 7px 10px;
-                min-width: 150px;
-            }
-
-            QComboBox QAbstractItemView {
-                background-color: #ffffff;
-                color: #172033;
-                selection-background-color: #526df5;
-                selection-color: #ffffff;
-                outline: none;
-            }
-
-            #aiButton {
-                background-color: #f4ebff;
-                color: #6941c6;
-                border: 1px solid #d6bbfb;
-            }
-
-            #aiButton:hover {
-                background-color: #e9d7fe;
-                border-color: #b692f6;
-            }
-
-            #dangerButton {
-                background-color: #ffffff;
-                color: #b42318;
-                border: 1px solid #fda29b;
-            }
-
-            #dangerButton:hover {
-                background-color: #fee4e2;
-                border-color: #f97066;
-            }
-            """)
+        self.setStyleSheet("")

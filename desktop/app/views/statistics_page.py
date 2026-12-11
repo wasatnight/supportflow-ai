@@ -38,7 +38,7 @@ class StatisticsPage(QWidget):
 
     def _build_ui(self) -> None:
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(50, 45, 50, 45)
+        main_layout.setContentsMargins(24, 24, 24, 24)
         main_layout.setSpacing(22)
 
         title = QLabel("Estadísticas")
@@ -251,60 +251,4 @@ class StatisticsPage(QWidget):
         self.refresh_button.setText("Actualizar")
 
     def _apply_styles(self) -> None:
-        self.setStyleSheet("""
-            #metricCard,
-            #panel {
-                background-color: #ffffff;
-                border: 1px solid #e4e7ec;
-                border-radius: 10px;
-            }
-
-            #metricTitle {
-                color: #667085;
-                font-size: 13px;
-            }
-
-            #metricValue {
-                color: #172033;
-                font-size: 28px;
-                font-weight: 700;
-            }
-
-            #sectionTitle {
-                color: #344054;
-                font-size: 15px;
-                font-weight: 700;
-            }
-
-            #priorityLabel {
-                color: #344054;
-                font-size: 13px;
-                font-weight: 600;
-            }
-
-            QProgressBar {
-                background-color: #eaecf0;
-                color: #344054;
-                border: none;
-                border-radius: 6px;
-                min-height: 22px;
-                text-align: center;
-            }
-
-            QProgressBar::chunk {
-                background-color: #526df5;
-                border-radius: 6px;
-            }
-
-            #primaryButton {
-                background-color: #526df5;
-                color: #ffffff;
-                border: none;
-                border-radius: 7px;
-                padding: 9px 15px;
-            }
-
-            #primaryButton:hover {
-                background-color: #4058d8;
-            }
-        """)
+        self.setStyleSheet("")

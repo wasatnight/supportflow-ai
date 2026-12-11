@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QStackedWidget,
     QVBoxLayout,
     QWidget,
+    QStyle,
 )
 
 from app.views.requests_page import RequestsPage
@@ -20,16 +21,18 @@ class MainWindow(QMainWindow):
         super().__init__()
 
         self.setWindowTitle("SupportFlow AI")
-        self.resize(1100, 700)
+        self.resize(1200, 780)
         self.setMinimumSize(850, 550)
 
         central_widget = QWidget()
         main_layout = QHBoxLayout(central_widget)
-        main_layout.setContentsMargins(0, 0, 0, 0)
-        main_layout.setSpacing(0)
+        main_layout.setContentsMargins(14, 14, 14, 14)
+        main_layout.setSpacing(14)
 
         sidebar = self._create_sidebar()
         self.pages = self._create_pages()
+        self.pages.currentChanged.connect(self._sync_navigation)
+        self._sync_navigation(0)
 
         main_layout.addWidget(sidebar)
         main_layout.addWidget(self.pages, 1)
@@ -40,7 +43,7 @@ class MainWindow(QMainWindow):
     def _create_sidebar(self) -> QFrame:
         sidebar = QFrame()
         sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(230)
+        sidebar.setFixedWidth(232)
 
         layout = QVBoxLayout(sidebar)
         layout.setContentsMargins(20, 28, 20, 28)
@@ -62,8 +65,13 @@ class MainWindow(QMainWindow):
             ("Estadísticas", 2),
         ]
 
+        self._nav_buttons = []
         for text, page_index in options:
             button = QPushButton(text)
+            icons = (QStyle.StandardPixmap.SP_ComputerIcon, QStyle.StandardPixmap.SP_FileDialogDetailedView, QStyle.StandardPixmap.SP_FileDialogInfoView)
+            button.setIcon(self.style().standardIcon(icons[page_index]))
+            button.setCheckable(True)
+            self._nav_buttons.append(button)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
 
             button.clicked.connect(
@@ -76,11 +84,15 @@ class MainWindow(QMainWindow):
 
         layout.addStretch()
 
-        user_label = QLabel("Empleado conectado")
+        user_label = QLabel("●  Empleado conectado")
         user_label.setObjectName("userLabel")
         layout.addWidget(user_label)
 
         return sidebar
+
+    def _sync_navigation(self, index: int) -> None:
+        for i, button in enumerate(self._nav_buttons):
+            button.setChecked(i == index)
 
     def _create_pages(self) -> QStackedWidget:
         pages = QStackedWidget()
@@ -108,7 +120,7 @@ class MainWindow(QMainWindow):
     ) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(50, 45, 50, 45)
+        layout.setContentsMargins(24, 24, 24, 24)
 
         title_label = QLabel(title)
         title_label.setObjectName("pageTitle")
@@ -123,54 +135,4 @@ class MainWindow(QMainWindow):
         return page
 
     def _apply_styles(self) -> None:
-        self.setStyleSheet("""
-            QMainWindow {
-                background-color: #f4f6fa;
-            }
-
-            #sidebar {
-                background-color: #172033;
-            }
-
-            #brand {
-                color: #ffffff;
-                font-size: 21px;
-                font-weight: 700;
-            }
-
-            #sidebarSubtitle {
-                color: #8f9bb3;
-                font-size: 12px;
-            }
-
-            #sidebar QPushButton {
-                background-color: transparent;
-                color: #d8deea;
-                border: none;
-                border-radius: 7px;
-                padding: 11px 13px;
-                text-align: left;
-                font-size: 14px;
-            }
-
-            #sidebar QPushButton:hover {
-                background-color: #27344d;
-                color: #ffffff;
-            }
-
-            #userLabel {
-                color: #8f9bb3;
-                font-size: 12px;
-            }
-
-            #pageTitle {
-                color: #172033;
-                font-size: 28px;
-                font-weight: 700;
-            }
-
-            #pageDescription {
-                color: #667085;
-                font-size: 15px;
-            }
-            """)
+        self.setStyleSheet("")
