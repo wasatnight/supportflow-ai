@@ -30,6 +30,7 @@ class StatisticsPage(QWidget):
         self._worker: StatisticsLoaderWorker | None = None
 
         self._metric_values: dict[str, QLabel] = {}
+        self._priority_labels = {}
         self._priority_bars: dict[str, QProgressBar] = {}
 
         self._build_ui()
@@ -122,6 +123,11 @@ class StatisticsPage(QWidget):
             label.setObjectName("priorityLabel")
 
             progress = QProgressBar()
+            progress.setObjectName({"Alta": "priorityHigh", "Media": "priorityMedium", "Baja": "priorityLow"}[priority])
+            progress.setTextVisible(False)
+            label.setText(f"{priority} · 0 (0%)")
+            progress.setProperty("priorityLabelText", priority)
+            self._priority_labels[priority] = label
             progress.setRange(0, 1)
             progress.setValue(0)
             progress.setFormat("0")
@@ -229,7 +235,7 @@ class StatisticsPage(QWidget):
 
             progress.setRange(0, maximum)
             progress.setValue(count)
-            progress.setFormat(f"{count} ({percentage:.0f}%)")
+            self._priority_labels[priority].setText(f"{priority} · {count} ({percentage:.0f}%)")
 
     @Slot(str)
     def _on_statistics_failed(

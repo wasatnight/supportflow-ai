@@ -50,7 +50,10 @@ class NewRequestDialog(QDialog):
         buttons.accepted.connect(self._validate_and_accept)
         buttons.rejected.connect(self.reject)
 
+        form_layout.setSpacing(12)
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(26, 24, 26, 24)
+        layout.setSpacing(20)
         layout.addLayout(form_layout)
         layout.addWidget(buttons)
 

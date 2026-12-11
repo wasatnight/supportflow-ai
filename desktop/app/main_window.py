@@ -1,4 +1,5 @@
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QSize
+from app.charcoal import nav_icon
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -8,7 +9,6 @@ from PySide6.QtWidgets import (
     QStackedWidget,
     QVBoxLayout,
     QWidget,
-    QStyle,
 )
 
 from app.views.requests_page import RequestsPage
@@ -68,8 +68,8 @@ class MainWindow(QMainWindow):
         self._nav_buttons = []
         for text, page_index in options:
             button = QPushButton(text)
-            icons = (QStyle.StandardPixmap.SP_ComputerIcon, QStyle.StandardPixmap.SP_FileDialogDetailedView, QStyle.StandardPixmap.SP_FileDialogInfoView)
-            button.setIcon(self.style().standardIcon(icons[page_index]))
+            button.setIcon(nav_icon(page_index))
+            button.setIconSize(QSize(20, 20))
             button.setCheckable(True)
             self._nav_buttons.append(button)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
