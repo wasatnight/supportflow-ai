@@ -1,70 +1,83 @@
 # SupportFlow AI
 
+**Solicitudes claras. Respuestas con contexto.** Una aplicación local para Windows que organiza solicitudes de soporte, conserva cada conversación y propone borradores de respuesta mediante inteligencia artificial ejecutada con Ollama.
+
 [![Tests](https://github.com/wasatnight/supportflow-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/wasatnight/supportflow-ai/actions/workflows/tests.yml)
+![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-7c5cff)
+![IA local](https://img.shields.io/badge/IA_local-Ollama-f995d2)
 
-Aplicación de escritorio para gestionar solicitudes de soporte, mantener conversaciones con clientes y generar sugerencias de respuesta mediante inteligencia artificial local.
+![Panel principal de SupportFlow AI con el diseño StreamVox Charcoal](docs/images/dashboard.png)
 
-El proyecto utiliza una arquitectura cliente-servidor con PySide6, FastAPI, PostgreSQL y Ollama.
+## StreamVox Charcoal — diseño v0.3
 
-## Características
+SupportFlow AI adopta el lenguaje visual de StreamVox: fondo negro y grafito, luz violeta ambiental, acciones rosas, paneles suaves y encabezados condensados. El rediseño conserva el flujo original de solicitudes, conversaciones, estadísticas y sugerencias con IA.
 
-- Creación, consulta, actualización y eliminación de solicitudes.
-- Estados: Nueva, En proceso y Resuelta.
-- Prioridades: Alta, Media y Baja.
+La aplicación de escritorio y el servidor se ejecutan en el mismo equipo. Los datos de la edición instalable se guardan localmente con SQLite y las sugerencias se solicitan a Ollama en la computadora del usuario.
+
+## De la solicitud a la respuesta
+
+1. Registra una solicitud con cliente, asunto, descripción y prioridad.
+2. Consulta el caso, su estado, el responsable y el historial completo.
+3. Actualiza la prioridad, asignación o estado conforme avanza la atención.
+4. Escribe una respuesta o solicita un borrador a la IA local.
+5. Revisa siempre el texto antes de agregarlo a la conversación.
+6. Consulta el panel y las estadísticas para conocer la carga de trabajo.
+
+## Funciones
+
+- Alta, consulta, actualización y eliminación de solicitudes.
+- Estados **Nueva**, **En proceso** y **Resuelta**.
+- Prioridades **Alta**, **Media** y **Baja**.
 - Asignación y filtrado por responsable.
-- Historial persistente de conversaciones.
-- Sugerencias de respuesta mediante IA local.
-- Revisión humana antes de enviar respuestas generadas.
-- Panel principal con solicitudes recientes.
+- Historial persistente de mensajes de cliente y soporte.
+- Panel principal con métricas y solicitudes recientes.
 - Estadísticas por estado y prioridad.
-- Base de datos PostgreSQL administrada con Alembic.
-- API documentada automáticamente con Swagger.
-- Pruebas automatizadas con cobertura mínima del 80%.
+- Sugerencias de respuesta con Ollama y revisión humana obligatoria.
+- Respuesta segura cuando Ollama no está disponible.
+- API REST documentada automáticamente con Swagger.
+- SQLite para la aplicación local y PostgreSQL para despliegues de desarrollo.
+- Instalador y compilación reproducible para Windows.
 
-## Tecnologías
+## IA local con revisión humana
 
-### Servidor backend
+SupportFlow usa Ollama con el modelo configurado en el backend —actualmente `qwen3.5:4b`— para proponer un borrador. El modelo no cambia solicitudes, no envía mensajes y no toma decisiones por el empleado.
 
-- Python
-- FastAPI
-- SQLAlchemy
-- PostgreSQL
-- Alembic
-- Pydantic
-- Uvicorn
+```powershell
+ollama pull qwen3.5:4b
+```
 
-### Escritorio
+Ollama debe estar abierto antes de usar **Sugerir con IA**. Si el servicio no está disponible, la aplicación muestra un aviso y mantiene operativo el resto de las funciones.
 
-- Python
-- PySide6
-- HTTPX
+## Alcance actual
 
-### Inteligencia artificial
+Esta versión es una aplicación local para una estación de trabajo:
 
-- Ollama
-- Qwen 3.5 4B
+- El empleado registra o atiende las solicitudes desde SupportFlow.
+- **Enviar respuesta** agrega el mensaje al historial interno.
+- No envía automáticamente correos, mensajes de WhatsApp ni notificaciones externas.
+- No incluye todavía inicio de sesión remoto ni varios empleados conectados desde equipos distintos.
 
-### Pruebas
-
-- pytest
-- pytest-cov
-- SQLite en memoria
-
-## Capturas de pantalla
-
-### Panel principal
-
-![Panel principal de SupportFlow AI](docs/images/dashboard.png)
-
-### Gestión y conversación de solicitudes
-
-![Detalle de una solicitud con sugerencias de IA](docs/images/request-detail.png)
-
-### Estadísticas
-
-![Estadísticas de solicitudes](docs/images/statistics.png)
+Las integraciones con correo, formularios web, WhatsApp Business y un backend central corresponden a una futura edición conectada.
 
 ## Arquitectura
+
+```text
+┌─────────────────────────────┐
+│ Aplicación PySide6          │
+│ Panel, casos y estadísticas │
+└──────────────┬──────────────┘
+               │ HTTP local
+┌──────────────▼──────────────┐
+│ API FastAPI                 │
+│ Validación y reglas         │
+└───────┬─────────────┬───────┘
+        │             │
+┌───────▼────────┐ ┌──▼──────────────┐
+│ SQLite /       │ │ Ollama          │
+│ PostgreSQL     │ │ IA local        │
+└────────────────┘ └─────────────────┘
+```
 
 ```text
 supportflow-ai/
@@ -75,74 +88,42 @@ supportflow-ai/
 │   │   ├── models/
 │   │   ├── repositories/
 │   │   ├── schemas/
-│   │   ├── services/
-│   │   └── main.py
+│   │   └── services/
 │   ├── migrations/
-│   ├── tests/
-│   ├── .env.example
-│   └── alembic.ini
+│   └── tests/
 ├── desktop/
 │   └── app/
 │       ├── models/
 │       ├── repositories/
 │       ├── views/
-│       ├── workers/
-│       └── main.py
-├── requirements.txt
-├── requirements-dev.txt
-├── pyproject.toml
-└── README.md
+│       └── workers/
+├── launcher/
+├── installer/
+├── scripts/
+└── docs/images/
 ```
 
-## Requisitos
+## Ejecutar desde el código fuente
 
-- Python 3.14 o superior
-- PostgreSQL
-- Ollama
-- Windows 10 u 11
+Requisitos:
 
-## Instalación
-
-### 1. Crear el entorno virtual
+- Windows 10 u 11.
+- Python 3.14.
+- Ollama para las sugerencias con IA.
+- PostgreSQL para el modo de desarrollo descrito a continuación.
 
 ```powershell
 py -3.14 -m venv .venv
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 & .\.venv\Scripts\Activate.ps1
-```
-
-### 2. Instalar las dependencias
-
-Para ejecutar la aplicación:
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-Para desarrollo y pruebas:
-
-```powershell
 python -m pip install -r requirements-dev.txt
-```
-
-### 3. Configurar PostgreSQL
-
-Crea el usuario y la base de datos:
-
-```sql
-CREATE USER supportflow_app WITH PASSWORD 'tu_contraseña';
-CREATE DATABASE supportflow_db OWNER supportflow_app;
-```
-
-Copia el archivo de configuración:
-
-```powershell
 Copy-Item .\backend\.env.example .\backend\.env
 ```
 
-Edita `backend/.env` con tus datos:
+Configura `backend/.env`:
 
 ```env
+DATABASE_MODE=postgresql
 DB_USER=supportflow_app
 DB_PASSWORD=tu_contraseña
 DB_HOST=localhost
@@ -150,102 +131,82 @@ DB_PORT=5432
 DB_NAME=supportflow_db
 ```
 
-### 4. Aplicar las migraciones
+Aplica las migraciones y abre el backend:
 
 ```powershell
-cd .\backend
+Set-Location .\backend
 python -m alembic upgrade head
-```
-
-Opcionalmente, agrega las solicitudes iniciales:
-
-```powershell
-python -m app.db.seed
-```
-
-## Configuración de Ollama
-
-Descarga el modelo una sola vez:
-
-```powershell
-ollama pull qwen3.5:4b
-```
-
-Antes de utilizar las sugerencias de IA, abre Ollama desde Windows.
-
-La IA solamente genera un borrador. El empleado debe revisar y enviar manualmente la respuesta.
-
-## Ejecución
-
-### Backend
-
-Desde la carpeta `backend`:
-
-```powershell
 python -m uvicorn app.main:app --reload
 ```
 
-La API estará disponible en:
-
-```text
-http://127.0.0.1:8000
-```
-
-Documentación Swagger:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-### Aplicación de escritorio
-
-En otra terminal:
+En otra terminal, desde la raíz:
 
 ```powershell
-cd .\desktop
+& .\.venv\Scripts\Activate.ps1
+Set-Location .\desktop
 python -m app.main
 ```
 
-## Ejecución de pruebas
+API local: <http://127.0.0.1:8000>
 
-Desde la raíz del proyecto:
+Swagger: <http://127.0.0.1:8000/docs>
+
+## Probar y crear el instalador
 
 ```powershell
-python -m pytest -q
+python -m pytest
+.\scripts\build_release.ps1
 ```
 
-Estado actual:
+La automatización ejecuta las pruebas, compila backend, escritorio y lanzador, prepara `release/SupportFlowAI` y genera el instalador con Inno Setup.
+
+Validación actual:
 
 ```text
-12 pruebas aprobadas
-83.62% de cobertura
+20 pruebas aprobadas
+88.46% de cobertura
 Cobertura mínima requerida: 80%
 ```
 
-Las pruebas utilizan SQLite en memoria y no modifican la base de datos PostgreSQL.
+Las pruebas usan bases aisladas y datos sintéticos. No modifican la base de datos del usuario.
 
 ## Endpoints principales
 
-| Método | Endpoint                               | Descripción               |
-| ------ | -------------------------------------- | ------------------------- |
-| GET    | `/health`                              | Estado de la API          |
-| GET    | `/requests`                            | Listar solicitudes        |
-| POST   | `/requests`                            | Crear una solicitud       |
-| PATCH  | `/requests/{request_id}`               | Actualizar una solicitud  |
-| DELETE | `/requests/{request_id}`               | Eliminar una solicitud    |
-| GET    | `/requests/{request_id}/messages`      | Consultar conversación    |
-| POST   | `/requests/{request_id}/messages`      | Agregar un mensaje        |
-| POST   | `/requests/{request_id}/ai-suggestion` | Generar sugerencia con IA |
-| GET    | `/statistics/summary`                  | Consultar estadísticas    |
+| Método | Endpoint | Descripción |
+| --- | --- | --- |
+| `GET` | `/health` | Consultar el estado de la API |
+| `GET` | `/requests` | Listar solicitudes |
+| `POST` | `/requests` | Crear una solicitud |
+| `PATCH` | `/requests/{request_id}` | Actualizar una solicitud |
+| `DELETE` | `/requests/{request_id}` | Eliminar una solicitud |
+| `GET` | `/requests/{request_id}/messages` | Consultar la conversación |
+| `POST` | `/requests/{request_id}/messages` | Agregar un mensaje |
+| `POST` | `/requests/{request_id}/ai-suggestion` | Generar un borrador con IA |
+| `GET` | `/statistics/summary` | Consultar estadísticas |
+
+## Datos y privacidad
+
+- La edición instalable guarda su base SQLite en `%LOCALAPPDATA%\SupportFlowAI\supportflow.db`.
+- Ollama procesa las sugerencias localmente.
+- SupportFlow no necesita subir conversaciones a un proveedor de IA externo.
+- Antes de actualizar o reemplazar una instalación, conserva una copia de seguridad de la base de datos.
+- Los ejecutables actuales no están firmados digitalmente; Windows puede mostrar una advertencia de SmartScreen.
+
+## Tecnologías
+
+- **Escritorio:** Python, PySide6 y HTTPX.
+- **Backend:** FastAPI, SQLAlchemy, Alembic, Pydantic y Uvicorn.
+- **Datos:** SQLite y PostgreSQL.
+- **IA local:** Ollama.
+- **Pruebas:** pytest y pytest-cov.
+- **Distribución:** PyInstaller e Inno Setup.
 
 ## Estado del proyecto
 
-Proyecto desarrollado como parte de un portafolio profesional. Actualmente está preparado para ejecutarse en un entorno local.
+Proyecto de portafolio en desarrollo activo. La edición local funciona y cuenta con instalación reproducible; las funciones multiusuario y las integraciones con canales externos aún no forman parte de esta versión.
 
 ## Licencia
 
-Copyright © 2026 [wasatnight]. Todos los derechos reservados.
+Copyright © 2026 [wasatnight](https://github.com/wasatnight). Todos los derechos reservados.
 
-Este repositorio se publica únicamente con fines de portafolio y evaluación.
-No se concede permiso para usar, copiar, modificar, distribuir, sublicenciar
-o comercializar este software sin autorización previa y por escrito.
+Este repositorio se publica únicamente con fines de portafolio y evaluación. No se concede permiso para usar, copiar, modificar, distribuir, sublicenciar o comercializar este software sin autorización previa y por escrito.
